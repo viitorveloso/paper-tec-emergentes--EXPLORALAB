@@ -8,7 +8,7 @@ namespace SebraeLab.TechExpo
         public Transform rail;
         public Transform progress;
         public GameObject[] layers;
-        public TextMesh readout;
+        public Component readout;
         private const float LayerHeight = .006f;
         private const float Radius = .055f;
         private const float Rate = 1.55f;
@@ -43,7 +43,7 @@ namespace SebraeLab.TechExpo
             float width = .106f * count / layers.Length;
             progress.localScale = new Vector3(Mathf.Max(.001f,width),.006f,.003f);
             progress.localPosition = new Vector3(-.053f + width * .5f,-.041f,-.008f);
-            readout.text = count + " / " + layers.Length + " CAMADAS";
+            SpatialText.Set(readout, count + " / " + layers.Length + " CAMADAS");
         }
     }
 }

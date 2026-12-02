@@ -10,8 +10,8 @@ namespace SebraeLab.TechExpo
         public Material idleIndicator;
         public Material occupancyIndicator;
         public Material energyIndicator;
-        public TextMesh modeLabel;
-        public TextMesh reading;
+        public Component modeLabel;
+        public Component reading;
         private float elapsed = 1.8f;
         private bool energy;
         private int displayedReading = -1;
@@ -50,8 +50,8 @@ namespace SebraeLab.TechExpo
             if (value != displayedReading)
             {
                 displayedReading = value;
-                modeLabel.text = energy ? "ENERGIA" : "OCUPA\u00c7\u00c3O";
-                reading.text = value + (energy ? " W" : " PESSOAS");
+                SpatialText.Set(modeLabel, energy ? "ENERGIA" : "OCUPA\u00c7\u00c3O");
+                SpatialText.Set(reading, value + (energy ? " W" : " PESSOAS"));
             }
         }
     }
