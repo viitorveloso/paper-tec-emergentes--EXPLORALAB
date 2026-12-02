@@ -10,8 +10,8 @@ namespace SebraeLab.TechExpo
         public BoxCollider[] obstacles;
         public Material freeSpace;
         public Material detection;
-        public TextMesh reading;
-        public TextMesh buttonLabel;
+        public Component reading;
+        public Component buttonLabel;
         private float elapsed = 10.2f;
         private bool paused;
         private int displayedHits = -1;
@@ -30,7 +30,7 @@ namespace SebraeLab.TechExpo
         public void Toggle()
         {
             paused = !paused;
-            buttonLabel.text = paused ? "RETOMAR" : "PAUSAR";
+            SpatialText.Set(buttonLabel, paused ? "RETOMAR" : "PAUSAR");
         }
 
         public void Draw(float seconds)
@@ -66,7 +66,7 @@ namespace SebraeLab.TechExpo
             if (hits != displayedHits)
             {
                 displayedHits = hits;
-                reading.text = hits + (hits == 1 ? " RETORNO" : " RETORNOS");
+                SpatialText.Set(reading, hits + (hits == 1 ? " RETORNO" : " RETORNOS"));
             }
         }
     }
