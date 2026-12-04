@@ -1393,9 +1393,20 @@ MonoBehaviour:
   - Exposicao Tech - Sebraelab/Mesa de Smartphones/Base - iPhone Duo semidobrado
   - Exposicao Tech - Sebraelab/03 - Experiencias imersivas/Apoio para headset
   - Exposicao Tech - Sebraelab/04 - Prototipagem e IoT/Tampo de demonstracao
-  openDoorPanels:
-  - Sebrae Lab/Porta Entrada
-  - Sebrae Lab/Backroom GlassDoor
+  doors:
+  - path: Sebrae Lab/Porta Entrada
+    left: {fileID: 4300000, guid: 85be0c6a58981ff4b97851f883d50106, type: 2}
+    right: {fileID: 4300000, guid: 993b5bcc05c16cd4594831359b43e479, type: 2}
+    origin: {x: 18.8644, y: 0, z: 8.6211}
+    rail: {x: 0.511, y: 0, z: -0.85955}
+    travel: 1.85
+  - path: Sebrae Lab/Backroom GlassDoor
+    left: {fileID: 4300000, guid: 65f8cb0d6df88374fb658ea15c64b242, type: 2}
+    right: {fileID: 4300000, guid: a9602e3698d470b449bc0bdbb455ec2c, type: 2}
+    origin: {x: 14.650648, y: 0, z: -8.943902}
+    rail: {x: 1, y: 0, z: 0}
+    travel: 1.65
+  doorHandleMaterial: {fileID: 2100000, guid: 7e1601629154a33cd7b7cd7dbec11036, type: 2}
 --- !u!1001 &107711223396753654
 PrefabInstance:
   m_ObjectHideFlags: 0
