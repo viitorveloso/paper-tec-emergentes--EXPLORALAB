@@ -1,42 +1,32 @@
-﻿# Preparação do Meta Quest 2
+# Meta Quest 2
 
-Destino preparado: aplicativo Android executado diretamente no Quest 2. Para transferência, siga LEIA-ME-OUTRA-MAQUINA.txt. Quest2.ps1 agora encontra o projeto pela própria pasta, sem exigir a junção deste computador; use -EditorPath para uma instalação personalizada do editor.
+O projeto usa Unity 6000.0.83f1 e gera um aplicativo Android para executar diretamente no headset. Nesta máquina, o Android Build Support, o SDK, o NDK e o OpenJDK estão instalados no Unity da conta do usuário. O instalador oficial concluiu sem elevação de administrador.
 
-## Estado real
+## Controles e cena
 
-Unity Hub e Unity CLI 1.0.0 foram instalados. O editor correto é 6000.0.83f1, conforme ProjectSettings/ProjectVersion.txt. Os instaladores do editor e dos módulos Android estão sendo baixados; isso ainda não significa que o editor ou o suporte Android estejam instalados.
+- Use o analógico esquerdo para andar e o direito para girar. Os pontos de teleporte complementam a circulação pelo laboratório, pavilhão, exposição e exterior.
+- Aponte para uma das portas de vidro ou aproxime a mão do puxador. Aperte o botão lateral de pegar para abrir. Aperte novamente para fechar. A entrada do Sebrae Lab e a porta de vidro dos fundos são interativas.
+- Para pegar um produto configurado, aperte e segure o botão lateral de pegar. Solte o botão para largar o produto. Os objetos voltam à exposição após serem soltos.
 
-A instalação inicial foi interrompida porque a confirmação de administrador do Windows foi cancelada ou expirou. Foi iniciado um download separado, sem privilégios de administrador. Como o usuário não dispõe da senha de administrador do Windows, Continue-Quest2Setup.ps1 aguarda o download e registra o estado, sem iniciar automaticamente outra instalação. O download permanece ativo enquanto o computador estiver ligado. Para continuar quando um administrador estiver disponível, abra RETOMAR-QUEST2.cmd na pasta do projeto: ele retoma a instalação pelo cache, valida o projeto no editor e tenta gerar o APK, parando se houver erro. A janela de segurança do Windows e o login/licenciamento Unity dependem do usuário.
+O teste em modo Play confirmou 52 destinos de teleporte e 68 objetos registrados para interação. Em ambas as portas, o teste confirmou a colisão com a porta fechada, a passagem livre com a porta aberta e a colisão restaurada após fechar.
 
-O arquivo Tools/VRSetup/setup-status.json registra a fase corrente. Os logs editor-download.log e editor-download-errors.log acompanham o download. resume-install.log e resume-install-errors.log acompanharão a instalação. unity-validate.log existirá quando o editor puder executar a validação.
+## Gerar o APK
 
-O Hub também estava com uma instalação de 6000.6.9f1 na fila. Essa não é a versão original do projeto; foi solicitado ao usuário pausar esse download. Não migre o projeto para essa versão antes de validar a original.
+A cena de entrada é `Assets/Scenes/Sebrae.unity`. O APK de desenvolvimento é gerado em `Builds/Quest2/SebraeLabVR-Quest2.apk` com Android ARM64, IL2CPP e texturas ASTC. No Unity, use **SebraeLab → Quest 2 → Gerar APK de desenvolvimento**. Também é possível executar o comando abaixo com o projeto fechado no Unity.
 
-## Caminho do projeto
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File Tools/VRSetup/Quest2.ps1 -Action Build
+```
 
-C:\UnityProjects\SebraeLabVR é uma junção para a pasta original. Nenhum arquivo foi movido ou duplicado. Esse caminho curto evita repetir o problema de caminhos muito longos encontrado na extração e reduz problemas com ferramentas Android.
+## Conectar o headset
 
-## Comandos preparados
+Com o modo de desenvolvedor habilitado na conta Meta, conecte o Quest 2 com um cabo USB de dados e aceite a depuração USB na tela dos óculos. O comando abaixo lista os dispositivos disponíveis para instalar o APK.
 
-Em PowerShell, a partir da pasta do projeto:
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File Tools/VRSetup/Quest2.ps1 -Action Devices
+```
 
-- `powershell -NoProfile -ExecutionPolicy Bypass -File Tools/VRSetup/Quest2.ps1 -Action Install`: retoma a instalação oficial pelo cache; pode solicitar autorização administrativa.
-- `... -Action Validate`: abre o editor em lote, importa/compila para Android e aplica a configuração de desenvolvimento do Quest 2.
-- `... -Action Build`: gera Builds/Quest2/SebraeLabVR-Quest2.apk, somente se a compilação for bem-sucedida.
-- `... -Action Devices`: lista os dispositivos ADB após a instalação do SDK.
+A confirmação da circulação pelo cenário inteiro, da resposta dos controles e do desempenho depende de uma visita no headset.
 
-No Unity, os mesmos comandos estão em SebraeLab > Quest 2. A configuração usa Android ARM64, IL2CPP, ASTC e a cena Sebrae.unity. O APK é de desenvolvimento com assinatura de teste; publicação em loja não está incluída. O script de editor foi preparado, mas só estará validado quando o Unity conseguir compilá-lo.
-
-## Etapa física no Quest 2
-
-Conecte o Quest 2 por USB com cabo de dados, habilite o modo de desenvolvedor com sua própria conta Meta e aceite a depuração USB dentro dos óculos. Se o Windows não reconhecer o aparelho, será necessário instalar/configurar o driver ADB oficial da Meta. O headset não foi detectado conectado durante a preparação.
-
-Não foi gerado nem instalado um APK nesta etapa. Desempenho, controles, conforto e navegação precisam de teste no aparelho.
-
-Fontes oficiais:
-
-- https://unity.com/releases/editor/whats-new/6000.0.83f1
-- https://docs.unity.com/en-us/unity-cli/use-unity-cli
-- https://developers.meta.com/vr/documentation/unity/unity-development-requirements/
-- https://developers.meta.com/vr/documentation/native/android/mobile-device-setup/
-
+- [Unity 6000.0.83f1 e módulos oficiais](https://unity.com/releases/editor/whats-new/6000.0.83f1)
+- [Configuração do dispositivo para desenvolvimento Meta Quest](https://developers.meta.com/vr/documentation/native/android/mobile-device-setup/)

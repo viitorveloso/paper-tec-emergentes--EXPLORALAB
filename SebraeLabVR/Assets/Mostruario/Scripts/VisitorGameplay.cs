@@ -11,16 +11,38 @@ namespace SebraeLab
         [SerializeField] private string[] displays;
         [SerializeField] private string[] individualPickups;
         [SerializeField] private string[] furniture;
-        [SerializeField] private string[] openDoorPanels;
+        [Serializable]
+        private sealed class SlidingDoor
+        {
+            public string path;
+            public Mesh left;
+            public Mesh right;
+            public Vector3 origin;
+            public Vector3 rail;
+            public float travel;
+        }
+
+        [SerializeField] private SlidingDoor[] doors;
+        [SerializeField] private Material doorHandleMaterial;
 
         private void Awake()
         {
             GameObject[] roots = gameObject.scene.GetRootGameObjects();
-            foreach (string path in openDoorPanels)
+            CharacterController player = FindFirstObjectByType<CharacterController>();
+            foreach (SlidingDoor door in doors)
             {
-                Transform panel = Find(roots, path);
-                if (panel != null)
-                    panel.gameObject.SetActive(false);
+                Transform panel = Find(roots, door.path);
+                if (panel == null)
+                    continue;
+
+                if (!panel.TryGetComponent(out MeshRenderer source) || door.left == null || door.right == null)
+                {
+                    Debug.LogWarning("Porta sem malhas para a interacao: " + door.path, this);
+                    continue;
+                }
+
+                VisitorDoor.Create(source, door.left, door.right, doorHandleMaterial,
+                    door.origin, door.rail, door.travel, player);
             }
 
             foreach (string path in furniture)

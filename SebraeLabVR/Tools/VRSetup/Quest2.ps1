@@ -1,4 +1,4 @@
-﻿param(
+param(
  [ValidateSet('Install','Validate','Build','Devices','Open','Check')][string]$Action='Check',
  [string]$EditorPath=$env:UNITY_EDITOR_PATH
 )
@@ -47,7 +47,7 @@ if($Action -eq 'Devices'){
  if($LASTEXITCODE -ne 0){throw 'ADB retornou erro.'}
  return
 }
-if(Test-Path -LiteralPath (Join-Path $projectPath 'Temp\UnityLockfile')){throw 'Feche o projeto no Unity antes de validar ou gerar o APK.'}
+# O Unity verifica se outra instancia ainda mantem o projeto aberto.
 $method=if($Action -eq 'Build'){'SebraeLab.Editor.Quest2Build.Build'}else{'SebraeLab.Editor.Quest2Build.Validate'}
 $log=Join-Path $PSScriptRoot ('unity-'+$Action.ToLower()+'.log')
 $argsText='-batchmode -nographics -quit -projectPath "'+$projectPath+'" -buildTarget Android -executeMethod '+$method+' -logFile "'+$log+'"'
